@@ -1,10 +1,11 @@
 # fvcontrol-online
 
-Static website for FV Control.
+Static website for FV Control, live at https://fvcontrol.online/.
 
 - `fv-control.html` – source page (exported fragment, no `<head>`).
-- `index.html` – the published site, generated from the source. Do not edit by hand.
+- `index.html` – the published page, generated from the source. Do not edit by hand.
 - `build.mjs` – wraps the source in a full HTML document (doctype, `lang`, charset, viewport, description, Open Graph tags, favicon).
+- `.htaccess` – server config for the hosting: HTTPS and bare-domain redirect, no directory listing, security headers.
 
 ## Build
 
@@ -12,9 +13,20 @@ Static website for FV Control.
 node build.mjs
 ```
 
-Run it again whenever `fv-control.html` changes, then commit both files.
+Run it whenever `fv-control.html` changes, then commit both files.
 
-## Hosting
+## Deploy
 
-The site is plain static HTML with no external dependencies (fonts are embedded), so any static host works.
-For GitHub Pages: Settings → Pages → Deploy from branch → `main` / root. `.nojekyll` is included so the files are served as is.
+Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml): it builds the page and uploads
+`index.html` and `.htaccess` over FTPS to the Namecheap hosting (`public_html/`). It can also be started by hand
+from the Actions tab (Run workflow).
+
+Repository secrets it needs (Settings → Secrets and variables → Actions):
+
+| Secret         | Value                                            |
+| -------------- | ------------------------------------------------ |
+| `FTP_SERVER`   | FTP host from cPanel, e.g. `ftp.fvcontrol.online` |
+| `FTP_USERNAME` | cPanel FTP account                               |
+| `FTP_PASSWORD` | password of that FTP account                     |
+
+If the FTP account's home directory is already `public_html`, add the repository variable `FTP_SERVER_DIR` = `./`.
