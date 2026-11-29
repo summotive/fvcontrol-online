@@ -245,8 +245,6 @@ img, svg { display: block; }
 .std { display: block; margin-bottom: clamp(28px, 4vw, 48px); font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.038em; }
 .trust .tile h3 { margin-bottom: 8px; font-size: 19px; line-height: 1.26; font-weight: 600; letter-spacing: -0.02em; }
 .trust .tile p { font-size: 15px; line-height: 1.47; letter-spacing: -0.01em; }
-.note { margin-top: clamp(32px, 4vw, 48px); padding-top: 24px; border-top: 1px solid var(--line); max-width: 64em; font-size: 14px; line-height: 1.5; letter-spacing: -0.01em; color: var(--fg-2); }
-.note strong { color: var(--fg); font-weight: 600; }
 
 /* Contact */
 .contact { text-align: center; padding-block: clamp(112px, 15vw, 200px); }
@@ -389,6 +387,7 @@ img, svg { display: block; }
   .js .hero .display[data-hero] { animation-name: rise-center; }
   .headline, .contact .headline { max-width: none; font-size: min(39.5px, calc((100vw - 44px) / 27.4)); white-space: nowrap; }
   .tile h3, .prob h3, .doc h1 { white-space: nowrap; }
+  .bento .tile:not(.feature) p, .trust .tile p { font-size: 19px; line-height: 1.45; letter-spacing: -0.014em; text-wrap: balance; }
 }
 @keyframes rise-center { from { opacity: 0; transform: translate(-50%, 28px); } }
 @media (max-width: 833px) {
@@ -632,10 +631,9 @@ img, svg { display: block; }
         <div class="tile" data-reveal><span class="std grad-text">EN 62676</span><h3>Video surveillance systems</h3><p>Camera and recording features are planned around EN 62676, the standard framework for video surveillance systems.</p></div>
         <div class="tile" data-reveal><span class="std grad-text">GDPR</span><h3>Data protection</h3><p>Personal data and video are handled in line with GDPR, Regulation (EU) 2016/679, with access limited to the people you authorize.</p></div>
         <div class="tile" data-reveal><span class="std grad-text">ISO/IEC 27001</span><h3>Information security</h3><p>Our security practices are organized around ISO/IEC 27001, the recognized international framework for information security management.</p></div>
-        <div class="tile" data-reveal><span class="std grad-text">Encrypted</span><h3>Encryption by default</h3><p>Communication between devices, cloud and app is encrypted, and account sign-in supports two-factor verification.</p></div>
+        <div class="tile" data-reveal><span class="std grad-text">Encrypted</span><h3>Encryption by default</h3><p>Communication between devices, cloud and app is encrypted, and account <span class="nw">sign-in</span> supports two-factor verification.</p></div>
         <div class="tile" data-reveal><span class="std grad-text">Open</span><h3>Open integration</h3><p>Where possible we build on open, documented interfaces, so your system can grow with other products and is not locked to a single vendor.</p></div>
       </div>
-      <p class="note" data-reveal><strong>Regulatory status.</strong> The standards and regulations above describe the framework FV Control is designed around. They are not a statement that any product or service has already been certified. We will publish certification and conformity details for each product as they are achieved.</p>
     </div>
   </section>
 
