@@ -1,0 +1,420 @@
+<title>FV Control</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: Apple-style single column. Full-width bands, 1120px inner wrapper, big centered hero, alternating light/alt surfaces. */
+:root {
+  --bg: #fbfbfd;
+  --bg-alt: #f5f5f7;
+  --card: #ffffff;
+  --fg: #1d1d1f;
+  --fg-2: #6e6e73;
+  --line: rgba(0, 0, 0, 0.1);
+  --accent: #0071e3;
+  --accent-fg: #ffffff;
+  --ok: #248a3d;
+  --glow: rgba(0, 113, 227, 0.16);
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --bg-alt: #0c0c0e; --card: #1c1c1e; --fg: #f5f5f7; --fg-2: #a1a1a6;
+    --line: rgba(255, 255, 255, 0.14); --accent: #2997ff; --accent-fg: #000000;
+    --ok: #30d158; --glow: rgba(41, 151, 255, 0.22); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --bg-alt: #0c0c0e; --card: #1c1c1e; --fg: #f5f5f7; --fg-2: #a1a1a6;
+  --line: rgba(255, 255, 255, 0.14); --accent: #2997ff; --accent-fg: #000000;
+  --ok: #30d158; --glow: rgba(41, 151, 255, 0.22); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss03";
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+a { color: inherit; text-decoration: none; }
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.band { padding-block: clamp(72px, 11vw, 128px); }
+.band.alt { background: var(--bg-alt); }
+
+/* Header */
+header.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; gap: 16px; }
+.brand { display: flex; align-items: baseline; gap: 8px; font-weight: 600; letter-spacing: -0.02em; font-size: 17px; white-space: nowrap; }
+.brand small { color: var(--fg-2); font-weight: 500; font-size: 12px; letter-spacing: 0; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--fg-2); }
+.nav ul a { transition: color .2s; }
+.nav ul a:hover { color: var(--fg); }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 500 15px/1 var(--font); padding: 12px 22px; border-radius: 980px;
+  background: var(--accent); color: var(--accent-fg); border: 1px solid transparent; cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+.pill:hover { opacity: .88; }
+.pill:active { transform: scale(.98); }
+.pill.sm { padding: 7px 14px; font-size: 12px; white-space: nowrap; }
+.pill.ghost { background: transparent; color: var(--accent); border-color: transparent; padding-inline: 8px; }
+.pill:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Type */
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.75rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.034em; max-width: 20ch; margin-inline: auto; }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.07; font-weight: 600; letter-spacing: -0.032em; max-width: 18ch; }
+h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.018em; }
+.lede { font-size: clamp(1.1rem, 2.2vw, 1.4rem); line-height: 1.4; letter-spacing: -0.012em; color: var(--fg-2); max-width: 36em; margin: 0; }
+.soft { color: var(--fg-2); }
+
+/* Hero */
+.hero { text-align: center; padding-top: clamp(56px, 9vw, 104px); padding-bottom: clamp(56px, 8vw, 96px); overflow: hidden; }
+.hero .lede { margin: 24px auto 0; }
+.hero .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+.stage { position: relative; margin-top: clamp(48px, 7vw, 80px); }
+.stage::before {
+  content: ""; position: absolute; left: 50%; top: 16%; width: min(620px, 100%); aspect-ratio: 1; transform: translateX(-50%);
+  background: radial-gradient(closest-side, var(--glow), transparent); z-index: 0;
+}
+
+/* Device */
+.dev { --u: min(10px, calc((100vw - 56px) / 32)); font-size: var(--u); position: relative; z-index: 1; width: 32em; margin: 0 auto; text-align: left; color: #f5f5f7; font-family: var(--font); filter: drop-shadow(0 3em 3.5em rgba(0, 0, 0, .3)); }
+.dev-frame { position: relative; height: 67em; padding: .45em; border-radius: 5.4em; background: linear-gradient(140deg, #e6e6ea 0%, #9b9ba2 22%, #d5d5da 48%, #86868d 74%, #c6c6cc 100%); box-shadow: inset 0 0 0 .1em rgba(255, 255, 255, .6), inset 0 0 .3em rgba(0, 0, 0, .35); }
+.dev-bezel { height: 100%; padding: .5em; border-radius: 5em; background: #050506; }
+.dev-screen { position: relative; height: 100%; border-radius: 4.5em; overflow: hidden; background: radial-gradient(130% 55% at 50% 0%, #16212f 0%, #0b0c0f 58%, #060607 100%); }
+.dev .btn { position: absolute; width: .4em; border-radius: .2em; background: linear-gradient(90deg, #85858c, #d3d3d8, #85858c); }
+.dev .btn.a { left: -.3em; top: 11em; height: 3em; }
+.dev .btn.v1 { left: -.3em; top: 16.4em; height: 5.4em; }
+.dev .btn.v2 { left: -.3em; top: 22.8em; height: 5.4em; }
+.dev .btn.p { right: -.3em; top: 18em; height: 8.6em; }
+.isl { position: absolute; z-index: 5; top: 1.1em; left: 50%; width: 9.2em; height: 2.7em; margin-left: -4.6em; border-radius: 2em; background: #000; }
+.sb { display: flex; justify-content: space-between; align-items: center; height: 4.9em; padding: .9em 3.2em 0 3.4em; }
+.sb b { font-size: 1.4em; font-weight: 600; letter-spacing: -.01em; }
+.sb span { display: flex; align-items: center; gap: .6em; }
+.sb svg { height: 1.15em; width: auto; display: block; }
+.ui { padding: 0 2em; }
+.ui h4 { margin: .5em 0 0; font-size: 3em; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+.loc { margin: .1em 0 0; font-size: 1.25em; color: #8e8e93; }
+.st { display: inline-flex; align-items: center; gap: .6em; margin-top: 1.1em; padding: .65em 1.2em .65em 1em; border-radius: 2em; background: rgba(48, 209, 88, .15); color: #30d158; font-size: 1.15em; font-weight: 600; }
+.st i { width: .55em; height: .55em; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 .3em rgba(48, 209, 88, .2); }
+.cam { position: relative; height: 12.4em; margin-top: 1.7em; border-radius: 2.2em; overflow: hidden; background: linear-gradient(180deg, #0e1827 0%, #1b2b41 52%, #0b1017 100%); }
+.cam .wall { position: absolute; inset: 42% 0 0; background: linear-gradient(180deg, #1c2634, #0a0e13); }
+.cam .door { position: absolute; left: 56%; top: 30%; width: 5.6em; height: 8.6em; border-radius: .5em .5em 0 0; background: linear-gradient(180deg, #ffe0ab, #ffbb6e); box-shadow: 0 0 4.5em 1.2em rgba(255, 190, 110, .32); }
+.cam .win { position: absolute; left: 14%; top: 36%; width: 7em; height: 4.4em; border-radius: .4em; background: linear-gradient(180deg, #243a57, #172538); box-shadow: inset 0 0 0 .15em rgba(255, 255, 255, .06); }
+.cam .path { position: absolute; left: 50%; bottom: 0; width: 15em; height: 3.2em; margin-left: -4em; background: linear-gradient(180deg, rgba(255, 190, 110, .18), transparent); border-radius: 50% 50% 0 0; }
+.chip { position: absolute; display: flex; align-items: center; gap: .6em; padding: .5em 1em; border-radius: 1.4em; background: rgba(0, 0, 0, .45); font-size: 1.05em; font-weight: 600; -webkit-backdrop-filter: blur(1em); backdrop-filter: blur(1em); }
+.chip.tl { left: 1em; top: 1em; }
+.chip.tr { right: 1em; top: 1em; }
+.chip.bl { left: 1em; bottom: 1em; font-weight: 500; color: #d1d1d6; font-variant-numeric: tabular-nums; }
+.chip i { width: .6em; height: .6em; border-radius: 50%; background: #ff453a; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3em; margin-top: 1.4em; padding: .4em; border-radius: 1.7em; background: rgba(255, 255, 255, .08); }
+.seg span { text-align: center; padding: .85em 0; border-radius: 1.3em; font-size: 1.15em; font-weight: 600; color: #8e8e93; }
+.seg .on { background: #f5f5f7; color: #000; }
+.tl2 { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; margin-top: 1.4em; }
+.t { display: flex; align-items: center; gap: .8em; padding: 1em; border-radius: 1.8em; background: rgba(255, 255, 255, .07); min-width: 0; }
+.t .c { flex: none; width: 3em; height: 3em; border-radius: 50%; display: grid; place-items: center; background: rgba(41, 151, 255, .18); color: #2997ff; }
+.t .c svg { width: 1.6em; height: 1.6em; }
+.t b { display: block; font-size: 1.15em; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.t small { display: block; font-size: 1.05em; color: #8e8e93; line-height: 1.3; }
+.ra { margin: 1.5em 0 .3em; font-size: 1.25em; font-weight: 600; letter-spacing: -.01em; }
+.ev { display: flex; justify-content: space-between; gap: 1em; padding: .8em 0; border-top: 1px solid rgba(255, 255, 255, .09); font-size: 1.15em; }
+.ev span:last-child { color: #8e8e93; font-variant-numeric: tabular-nums; }
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 7.8em; padding: 1.2em 1.4em 0; display: grid; grid-template-columns: repeat(4, 1fr); background: linear-gradient(180deg, rgba(10, 11, 13, 0), rgba(10, 11, 13, .96) 26%); }
+.tabs div { display: flex; flex-direction: column; align-items: center; gap: .35em; font-size: 1em; font-weight: 500; color: #8e8e93; }
+.tabs div.on { color: #2997ff; }
+.tabs svg { width: 2.3em; height: 2.3em; }
+.hi { position: absolute; bottom: 1em; left: 50%; width: 10.4em; height: .42em; margin-left: -5.2em; border-radius: .3em; background: #f5f5f7; opacity: .92; }
+
+/* Summary strip */
+.sum { padding-block: clamp(40px, 6vw, 72px); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.trio p { margin: 0; padding: 28px 24px 28px 0; font-size: 17px; line-height: 1.5; color: var(--fg-2); min-width: 0; }
+.trio p + p { padding-left: 24px; border-left: 1px solid var(--line); }
+.trio strong { color: var(--fg); font-weight: 600; }
+
+/* Section head */
+.head { margin-bottom: clamp(40px, 6vw, 72px); }
+.head .lede { margin-top: 20px; }
+
+/* Problem list */
+.problems { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.prob { padding: 28px 0; border-top: 1px solid var(--line); min-width: 0; }
+.prob h3 { margin-bottom: 10px; }
+.prob p { margin: 0; color: var(--fg-2); font-size: 16px; }
+
+/* Cards */
+.cards, .feat, .trust { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card { background: var(--card); border-radius: 28px; padding: clamp(28px, 4vw, 40px); min-width: 0; }
+.band:not(.alt) .card { background: var(--bg-alt); }
+.card h3 { margin-bottom: 12px; }
+.cards .card h3 { font-size: 24px; }
+.card p { margin: 0; color: var(--fg-2); font-size: 16px; }
+.th { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.th h3 { margin: 0; }
+.ico { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; }
+.ico svg { width: 21px; height: 21px; }
+
+/* Platform */
+.feat .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
+.devices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.devices li { font-size: 14px; font-weight: 500; padding: 9px 15px; border-radius: 980px; background: var(--bg); border: 1px solid var(--line); }
+
+/* Trust */
+.trust .card { padding: 32px; border-radius: 24px; }
+.status-note { margin-top: 24px; padding: 26px 30px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); font-size: 15px; color: var(--fg-2); }
+.status-note strong { color: var(--fg); font-weight: 600; }
+
+/* Contact */
+.contact { text-align: center; }
+.contact h2 { margin: 0 auto; max-width: 16ch; }
+.contact .lede { margin: 20px auto 0; }
+.contact .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+.mail { margin-top: 26px; font-size: 15px; color: var(--fg-2); user-select: all; }
+
+/* Footer */
+footer { background: var(--bg-alt); border-top: 1px solid var(--line); font-size: 12px; color: var(--fg-2); padding-block: 40px 48px; }
+.fgrid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; }
+footer h4 { margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--fg); }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+footer a:hover { color: var(--fg); text-decoration: underline; }
+footer .brand { color: var(--fg); margin-bottom: 10px; }
+footer p { margin: 0; max-width: 30ch; line-height: 1.5; }
+.legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .nav ul { display: none; }
+  .problems, .cards, .feat, .trust { grid-template-columns: 1fr; }
+  .feat .card.wide { grid-template-columns: 1fr; }
+  .trio { grid-template-columns: 1fr; }
+  .trio p, .trio p + p { padding: 20px 0; border-left: 0; }
+  .trio p + p { border-top: 1px solid var(--line); }
+  .fgrid { grid-template-columns: 1fr 1fr; }
+  .fgrid > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .brand small { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">FV Control <small>Smart security</small></a>
+    <ul>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#audience">Who it's for</a></li>
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#trust">Trust &amp; compliance</a></li>
+    </ul>
+    <a class="pill sm" href="#contact">Request a briefing</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band hero">
+    <div class="wrap">
+      <h1>Calm control over everything you protect.</h1>
+      <p class="lede">FV Control brings alarms, cameras, access control and sensors into one calm mobile app. Install the hardware, arm the property, check a camera and unlock a door from anywhere.</p>
+      <div class="cta">
+        <a class="pill" href="#contact">Request a briefing</a>
+        <a class="pill ghost" href="#platform">See the platform ›</a>
+      </div>
+
+      <div class="stage">
+        <div class="dev" role="img" aria-label="The FV Control app on a modern smartphone, showing a secured home, a live front entrance camera, door and sensor status and recent activity">
+          <i class="btn a"></i><i class="btn v1"></i><i class="btn v2"></i><i class="btn p"></i>
+          <div class="dev-frame"><div class="dev-bezel"><div class="dev-screen">
+            <div class="isl"></div>
+            <div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 14 0M4 7a6.4 6.4 0 0 1 9 0"/><circle cx="8.5" cy="10" r=".9" fill="currentColor"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.2" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M24.5 4v4" stroke="currentColor" opacity=".5" stroke-linecap="round"/></svg></span></div>
+            <div class="ui">
+              <h4>Home</h4>
+              <p class="loc">Lakeview Residence</p>
+              <div class="st"><i></i>Armed · All zones secure</div>
+              <div class="cam">
+                <div class="wall"></div><div class="win"></div><div class="door"></div><div class="path"></div>
+                <div class="chip tl">Front entrance</div>
+                <div class="chip tr"><i></i>Live</div>
+                <div class="chip bl">09:41:08</div>
+              </div>
+              <div class="seg"><span>Disarmed</span><span class="on">Armed</span><span>Night</span></div>
+              <div class="tl2">
+                <div class="t"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div><b>Front door</b><small>Locked</small></div></div>
+                <div class="t"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-6h10v6"/><path d="M7 17h10"/></svg></div><div><b>Garage</b><small>Closed</small></div></div>
+                <div class="t"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></div><div><b>Sensors</b><small>12 online</small></div></div>
+                <div class="t"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><b>Siren</b><small>Ready</small></div></div>
+              </div>
+              <div class="ra">Recent activity</div>
+              <div class="ev"><span>Front door locked</span><span>09:12</span></div>
+                          </div>
+            <div class="tabs">
+              <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12a2 2 0 0 1 2 2v5H3z"/><path d="m17 12 4-2v7l-4-2"/></svg>Cameras</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.3c2 .7 3.5 2.4 3.5 5.7"/></svg>Access</div>
+            </div>
+            <div class="hi"></div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sum">
+    <div class="wrap">
+      <div class="trio">
+        <p><strong>The problem.</strong> Alarms, cameras and locks still run as separate systems, each with its own app and its own panel.</p>
+        <p><strong>Who it's for.</strong> Homeowners, property managers and businesses that want to see and control their sites from anywhere.</p>
+        <p><strong>What we build.</strong> Connected devices and monitoring services, managed from one mobile app that works across every site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="problem">
+    <div class="wrap">
+      <div class="head">
+        <h2>Protection is only useful when you know what is happening.</h2>
+        <p class="lede">A typical property runs an alarm panel, a camera recorder and a door system. They rarely talk to each other, and the person responsible is rarely standing next to any of them.</p>
+      </div>
+      <div class="problems">
+        <div class="prob"><h3>Control is tied to a keypad</h3><p>Arming, disarming and checking status means walking to a wall panel, so a forgotten setting stays forgotten until you return.</p></div>
+        <div class="prob"><h3>Systems live in separate apps</h3><p>Video, alarms and locks each need their own login. Piecing together what happened takes time you do not have in the moment.</p></div>
+        <div class="prob"><h3>Alerts arrive without context</h3><p>A bare notification says something happened. It does not show where, what it looked like, or whether it matters to you.</p></div>
+        <div class="prob"><h3>Upgrades mean replacing everything</h3><p>Closed, proprietary equipment makes it hard to add a sensor, a camera or a second site without starting over from scratch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="audience">
+    <div class="wrap">
+      <div class="head">
+        <h2>Made for the people who protect places.</h2>
+        <p class="lede">FV Control scales from a single apartment to a portfolio of sites, with the same app and the same clear controls.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Homeowners</h3><p>Arm the house, see who is at the door and share access with family. Everything works from one screen, with no technical setup after installation.</p></div>
+        <div class="card"><h3>Small businesses</h3><p>Open and close with a tap, review events by site and give staff the access they need, for exactly as long as they need it.</p></div>
+        <div class="card"><h3>Property managers</h3><p>Watch many buildings from one dashboard. Assign roles, issue temporary access and keep a record of who entered and when.</p></div>
+        <div class="card"><h3>Installers and integrators</h3><p>Deploy a unified system with fewer parts to commission, then support customers remotely instead of with another site visit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="platform">
+    <div class="wrap">
+      <div class="head">
+        <h2>One app. Every device. Always in reach.</h2>
+        <p class="lede">We design the hardware and the software together, so the experience is consistent from the sensor on the window to the notification on your lock screen.</p>
+      </div>
+      <div class="feat">
+        <div class="card wide">
+          <div>
+            <div class="th">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+              <h3>Mobile-first control</h3>
+            </div>
+            <p>Arm and disarm, lock and unlock, view live video and review history from iPhone or Android. The app is the main interface, not an add-on to a wall panel.</p>
+          </div>
+          <ul class="devices" aria-label="Controllable devices">
+            <li>Alarm panels</li><li>Door and window sensors</li><li>Motion detectors</li><li>Smart locks</li><li>Cameras</li><li>Sirens</li><li>Smoke &amp; leak sensors</li><li>Access readers</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="th">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12a2 2 0 0 1 2 2v5H3z"/><path d="m17 12 4-2v7l-4-2"/></svg></div>
+            <h3>Video you can verify</h3>
+          </div>
+          <p>Open a live view or a short clip straight from the alert, so you can tell a delivery from a threat in seconds.</p>
+        </div>
+        <div class="card">
+          <div class="th">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+            <h3>Alerts with context</h3>
+          </div>
+          <p>Each notification says where it happened, what triggered it and what you can do next, with one-tap actions built in.</p>
+        </div>
+        <div class="card">
+          <div class="th">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.3c2 .7 3.5 2.4 3.5 5.7"/></svg></div>
+            <h3>Shared access, under control</h3>
+          </div>
+          <p>Invite family or staff, set schedules and revoke access instantly. Every entry and every change is logged.</p>
+        </div>
+        <div class="card">
+          <div class="th">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Professional monitoring</h3>
+          </div>
+          <p>Optionally connect a site to a monitoring service, so trained operators can respond when you cannot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="trust">
+    <div class="wrap">
+      <div class="head">
+        <h2>Built to the standards security is held to.</h2>
+        <p class="lede">A security product has to be trustworthy before it is clever. Our engineering, privacy and data-handling practices are planned around the established European standards for security systems and personal data.</p>
+      </div>
+      <div class="trust">
+        <div class="card"><h3>Intrusion &amp; hold-up alarm systems</h3><p>Alarm behavior and device design follow the principles of EN 50131, the European standard series for intruder and hold-up alarms.</p></div>
+        <div class="card"><h3>Video surveillance systems</h3><p>Camera and recording features are planned around EN 62676, the standard framework for video surveillance systems.</p></div>
+        <div class="card"><h3>Data protection</h3><p>Personal data and video are handled in line with GDPR, Regulation (EU) 2016/679, with access limited to the people you authorize.</p></div>
+        <div class="card"><h3>Information security</h3><p>Our security practices are organized around ISO/IEC 27001, the recognized international framework for information security management.</p></div>
+        <div class="card"><h3>Encryption by default</h3><p>Communication between devices, cloud and app is encrypted, and account sign-in supports two-factor verification.</p></div>
+        <div class="card"><h3>Open integration</h3><p>Where possible we build on open, documented interfaces, so your system can grow with other products and is not locked to a single vendor.</p></div>
+      </div>
+      <div class="status-note"><strong>Regulatory status.</strong> The standards and regulations above describe the framework FV Control is designed around. They are not a statement that any product or service has already been certified. We will publish certification and conformity details for each product as they are achieved.</div>
+    </div>
+  </section>
+
+  <section class="band alt contact" id="contact">
+    <div class="wrap">
+      <h2>Bring your next project into the conversation.</h2>
+      <p class="lede">We are talking with homeowners, businesses, property managers and installation partners about how FV Control should work for them.</p>
+      <div class="cta">
+        <a class="pill" href="mailto:hello@fvcontrol.com">Email us</a>
+        <a class="pill ghost" href="#platform">Review the platform ›</a>
+      </div>
+      <p class="mail">hello@fvcontrol.com</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top">FV Control</a>
+        <p>Next-generation security services and devices, controlled from your phone.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#audience">Who it's for</a></li>
+          <li><a href="#platform">Capabilities</a></li>
+          <li><a href="#trust">Trust &amp; compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#top">Privacy policy</a></li>
+          <li><a href="#top">Terms of service</a></li>
+          <li><a href="#top">Legal notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">© 2026 FV Control. All rights reserved.</div>
+  </div>
+</footer>
