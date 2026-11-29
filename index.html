@@ -216,7 +216,6 @@ img, svg { display: block; }
 /* Problems */
 .problems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(36px, 6.4vw, 96px); }
 .prob { padding: 32px 0 40px; border-top: 1px solid var(--line); min-width: 0; }
-.prob .num { display: block; margin-bottom: 16px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--fg-3); font-variant-numeric: tabular-nums; }
 .prob h3 { margin-bottom: 10px; font-size: clamp(21px, 2vw, 24px); line-height: 1.17; letter-spacing: -0.024em; }
 .prob p { color: var(--fg-2); }
 
@@ -425,8 +424,7 @@ img, svg { display: block; }
   .chips { gap: 8px; }
   .chips li { padding: 8px 14px; font-size: 14px; }
   .prob { padding: 24px 0 28px; }
-  .prob .num { margin-bottom: 10px; }
-  .std { font-size: 30px; }
+    .std { font-size: 30px; }
   .foot { font-size: 13px; }
   .f-legal { justify-content: flex-start; }
   .f-legal li { padding-block: 6px; }
@@ -562,10 +560,10 @@ img, svg { display: block; }
         <p class="intro">A typical property runs an alarm panel, a camera recorder and a door system. <strong>They rarely talk to each other,</strong> and the person responsible is rarely standing next to any of them.</p>
       </div>
       <div class="problems" data-stagger>
-        <div class="prob" data-reveal><span class="num">01</span><h3>Control is tied to a keypad</h3><p>Arming, disarming and checking status means walking to a wall panel, so a forgotten setting stays forgotten until you return.</p></div>
-        <div class="prob" data-reveal><span class="num">02</span><h3>Systems live in separate apps</h3><p>Video, alarms and locks each need their own login. Piecing together what happened takes time you do not have in the moment.</p></div>
-        <div class="prob" data-reveal><span class="num">03</span><h3>Alerts arrive without context</h3><p>A bare notification says something happened. It does not show where, what it looked like, or whether it matters to you.</p></div>
-        <div class="prob" data-reveal><span class="num">04</span><h3>Upgrades mean replacing everything</h3><p>Closed, proprietary equipment makes it hard to add a sensor, a camera or a second site without starting over from scratch.</p></div>
+        <div class="prob" data-reveal><h3>Control is tied to a keypad</h3><p>Arming, disarming and checking status means walking to a wall panel, so a forgotten setting stays forgotten until you return.</p></div>
+        <div class="prob" data-reveal><h3>Systems live in separate apps</h3><p>Video, alarms and locks each need their own login. Piecing together what happened takes time you do not have in the moment.</p></div>
+        <div class="prob" data-reveal><h3>Alerts arrive without context</h3><p>A bare notification says something happened. It does not show where, what it looked like, or whether it matters to you.</p></div>
+        <div class="prob" data-reveal><h3>Upgrades mean replacing everything</h3><p>Closed, proprietary equipment makes it hard to add a sensor, a camera or a second site without starting over from scratch.</p></div>
       </div>
     </div>
   </section>
