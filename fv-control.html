@@ -257,18 +257,15 @@ img, svg { display: block; }
 /* Footer */
 .foot { background: var(--bg-alt); color: var(--fg-2); font-size: 12px; line-height: 1.33337; letter-spacing: -0.01em; padding-block: 40px 28px; }
 .foot { border-top: 1px solid var(--line); }
-.f-dir { display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); gap: 32px; }
-.f-dir .brand { font-size: 14px; margin-bottom: 10px; }
-.f-dir .brand svg { width: 18px; height: 18px; }
-.f-dir p { max-width: 30ch; line-height: 1.5; }
-.foot h4 { margin: 0 0 10px; font-size: 12px; font-weight: 600; color: var(--fg); }
+.f-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; }
+.f-top .brand { font-size: 14px; }
+.f-top .brand svg { width: 18px; height: 18px; }
+.f-top p { line-height: 1.5; }
 .foot ul { list-style: none; margin: 0; padding: 0; }
-.f-dir li + li { margin-top: 8px; }
 .foot a:hover { color: var(--fg); text-decoration: underline; }
-.f-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+.f-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
 .f-legal ul { display: flex; flex-wrap: wrap; }
 .f-legal li + li::before { content: ""; display: inline-block; width: 1px; height: 10px; margin: 0 10px; background: var(--fg-3); opacity: .5; vertical-align: -1px; }
-.f-legal .f-loc { margin-left: auto; }
 
 /* Icon + title rows */
 .tile-head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; min-width: 0; }
@@ -377,8 +374,6 @@ img, svg { display: block; }
   .problems, .grid.two, .bento .feature { grid-template-columns: minmax(0, 1fr); }
   .trio { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .tile.person { min-height: 0; }
-  .f-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .f-dir > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .grid.three { grid-template-columns: minmax(0, 1fr); }
@@ -386,7 +381,6 @@ img, svg { display: block; }
   .cl, .doc-body h2 { grid-template-columns: 2.7rem minmax(0, 1fr); }
   .doc-switch { display: flex; }
   .doc-switch a { padding-inline: 10px; font-size: 13px; }
-  .f-legal .f-loc { margin-left: 0; }
 }
 @media (max-width: 430px) {
   .nav-end .btn { display: none; }
@@ -422,7 +416,8 @@ img, svg { display: block; }
   .prob .num { margin-bottom: 10px; }
   .std { font-size: 30px; }
   .foot { font-size: 13px; }
-  .f-dir li + li { margin-top: 12px; }
+  .f-legal { justify-content: flex-start; }
+  .f-legal li { padding-block: 6px; }
   .doc { padding-block: 40px 88px; }
   .doc-body { font-size: 16px; }
   .doc-body section { margin-top: 40px; padding-top: 36px; }
@@ -965,38 +960,9 @@ img, svg { display: block; }
 
 <footer class="foot">
   <div class="wrap">
-    <div class="f-dir">
-      <div>
-        <a class="brand" href="#top">
-          <svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#fv-logo"/></svg>
-          FV Control
-        </a>
-        <p>Next-generation security services and devices, controlled from your phone.</p>
-      </div>
-      <div>
-        <h4>Platform</h4>
-        <ul>
-          <li><a href="#problem">The problem</a></li>
-          <li><a href="#audience">Who it's for</a></li>
-          <li><a href="#platform">Capabilities</a></li>
-          <li><a href="#trust">Trust &amp; compliance</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="#contact">Request a briefing</a></li>
-          <li><a href="mailto:contact@fvcontrol.online">contact@fvcontrol.online</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="#privacy">Privacy Policy</a></li>
-          <li><a href="#terms">Terms of Service</a></li>
-          <li><a href="#legal">Legal Notice</a></li>
-        </ul>
-      </div>
+    <div class="f-top">
+      <a class="brand" href="#top"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#fv-logo"/></svg>FV Control</a>
+      <p>Next-generation security services and devices, controlled from your phone.</p>
     </div>
     <div class="f-legal">
       <span>Copyright © 2026 FV Control Europe Kft. All rights reserved.</span>
@@ -1005,7 +971,6 @@ img, svg { display: block; }
         <li><a href="#terms">Terms of Service</a></li>
         <li><a href="#legal">Legal Notice</a></li>
       </ul>
-      <span class="f-loc">Hungary</span>
     </div>
   </div>
 </footer>
