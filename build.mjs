@@ -26,15 +26,8 @@ const description =
   'FV Control brings alarms, cameras, access control and sensors into one calm mobile app. ' +
   'Arm the property, check a camera and unlock a door from anywhere.';
 
-const favicon =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-      '<rect width="64" height="64" rx="14" fill="#0071e3"/>' +
-      '<path d="M32 12 16 18v12c0 10.5 6.8 19.4 16 22 9.2-2.6 16-11.5 16-22V18z" fill="#fff"/>' +
-      '<path d="m25 32 5 5 9-10" fill="none" stroke="#0071e3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '</svg>'
-  );
+// Favicon: the simplified logo mark from brand/favicon.svg, inlined so it needs no extra request.
+const favicon = 'data:image/svg+xml,' + encodeURIComponent(readFileSync('brand/favicon.svg', 'utf8').trim());
 
 const page = `<!doctype html>
 <html lang="en">
@@ -48,7 +41,8 @@ const page = `<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title} · Smart security">
 <meta property="og:description" content="${description}">
-<link rel="icon" href="${favicon}">
+<link rel="icon" type="image/svg+xml" href="${favicon}">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 ${headParts.join('\n')}
 </head>
 <body>
