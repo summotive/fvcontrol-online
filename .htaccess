@@ -9,6 +9,9 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://fvcontrol.online%{REQUEST_URI} [L,R=301]
 
+# Hide dotfiles (e.g. the deploy tool's .ftp-deploy-sync-state.json), except .well-known (SSL validation).
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
 # Old file name from the first version of the site.
 RewriteRule ^fv-control\.html$ / [L,R=301]
 
