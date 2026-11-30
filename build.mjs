@@ -54,6 +54,8 @@ const page = `<!doctype html>
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://fvcontrol.com/">
+<link rel="canonical" href="https://fvcontrol.com/">
 <meta property="og:title" content="${title} · Smart security">
 <meta property="og:description" content="${description}">
 ${preload}

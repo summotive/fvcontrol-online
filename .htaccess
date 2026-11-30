@@ -4,11 +4,12 @@ AddDefaultCharset UTF-8
 
 RewriteEngine On
 
-# Always serve over HTTPS on the bare domain. SSL validation (.well-known) stays on plain HTTP and any host.
+# Always serve over HTTPS on the bare fvcontrol.com; the old fvcontrol.online and every www variant redirect here.
+# SSL validation (.well-known) stays on plain HTTP and any host.
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://fvcontrol.online%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} !^fvcontrol\.com$ [NC]
+RewriteRule ^ https://fvcontrol.com%{REQUEST_URI} [L,R=301]
 
 # Hide dotfiles (e.g. the deploy tool's .ftp-deploy-sync-state.json), except .well-known (SSL validation).
 RewriteRule (^|/)\.(?!well-known/) - [F,L]

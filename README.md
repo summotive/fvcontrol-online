@@ -1,13 +1,13 @@
 # fvcontrol-online
 
-Static website for FV Control, live at https://fvcontrol.online/.
+Static website for FV Control, live at https://fvcontrol.com/ (the old fvcontrol.online redirects there).
 
 - `fv-control.html` – source page (exported fragment, no `<head>`).
 - `index.html` – the published page, generated from the source. Do not edit by hand.
 - `build.mjs` – wraps the source in a full HTML document (doctype, `lang`, charset, viewport, description, Open Graph tags, favicon).
 - `brand/` – logo: `fv-control-icon.svg` (source), `favicon.svg`, 8K PNGs (`fv-control-icon-8k.png` 7680×7680,
   `fv-control-logo-8k.png` and `fv-control-logo-white-8k.png` 7680×2048, transparent). Also served at
-  https://fvcontrol.online/brand/.
+  https://fvcontrol.com/brand/.
 - `apple-touch-icon.png` – 180×180 home-screen icon.
 - `.htaccess` – server config for the hosting: HTTPS and bare-domain redirect, no directory listing, security headers.
 

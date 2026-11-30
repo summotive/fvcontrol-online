@@ -1,4 +1,4 @@
-name: Deploy to fvcontrol.online
+name: Deploy to fvcontrol.com
 
 on:
   push:
@@ -51,5 +51,5 @@ jobs:
       - name: Check live site
         run: |
           sleep 5
-          curl -fsS https://fvcontrol.online/ | grep -q '<title>FV Control</title>'
-          echo "Live: https://fvcontrol.online/"
+          curl -fsS https://fvcontrol.com/ | grep -q '<title>FV Control</title>'
+          echo "Live: https://fvcontrol.com/"
